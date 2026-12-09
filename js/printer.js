@@ -291,11 +291,15 @@ export class CatPrinter {
     return { flags, text: stateToText(flags) };
   }
 
-  async getHeadTemp() {
+  async getStatusRaw() {
     if (!this.isMxw) return null;
-    const resp = await this._request(MXW.status, Uint8Array.from([0x00]), 2500);
-    if (!resp || resp.payload.length <= 4) return null;
-    return resp.payload[4];
+    const resp = await this._request(MXW.status, Uint8Array.from([0x00]), 2000);
+    return resp && resp.payload.length ? resp.payload : null;
+  }
+
+  async getHeadTemp() {
+    const raw = await this.getStatusRaw();
+    return raw && raw.length > 4 ? raw[4] : null;
   }
 
   async preheatHead(rows = HEAD_TEMP.preheatRows) {
@@ -389,8 +393,14 @@ export class CatPrinter {
     const feedLines = opts.feed ?? 50;
     const mode = opts.mode ?? 0;
     const bytesPerRow = mode === 2 ? 192 : LINE_BYTES;
-    const st = await this.getState(2000);
-    this.onLog(`état avant impression : ${st ? st.text : 'inconnu (pas de réponse A1)'}`);
+    let raw = await this.getStatusRaw();
+    this.onLog(`état avant impression : ${raw ? mxwStatusToText(raw) : 'inconnu (pas de réponse A1)'}`);
+    const waitStart = Date.now();
+    while (raw && raw[0] !== 0 && Date.now() - waitStart < 10000) {
+      await sleep(500);
+      raw = await this.getStatusRaw();
+      this.onLog(`moteur encore actif (${raw ? mxwStatusToText(raw) : 'inconnu'}) — attente arrêt avant A9…`);
+    }
     await this.send(MXW.intensity, Uint8Array.from([intensity]));
     await sleep(100);
     const height = lines.length;
