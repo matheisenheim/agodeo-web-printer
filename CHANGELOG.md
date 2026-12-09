@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.17] — 2026-12-09
+- **Zone de chauffe conservée à 48 lignes** (`preheatRows: 24 → 48`) avec recul `A4` maintenu à 24 steps — la zone de chauffage garde sa longueur tout en ne faisant pas sortir le papier de la tête (les cycles se chevauchent alors sur 24 lignes au lieu de se superposer exactement). Avance finale `A3` inchangée à 64 (24 + 40 points/5 mm)
+
 ## [3.3.16] — 2026-12-09
 - **Recul réduit pour ne plus faire sortir le papier de la tête** : `preheatRows: 48 → 24` et `preheatRetract: 48 → 24` (`A4`) — les zones de préchauffe restent superposées sur une même zone (recul = lignes imprimées), avec un recul deux fois moindre. Avance finale `preheatCompensate: 88 → 64` (`A3` = 24 pour sortir de la zone noire + 40 points/5 mm de blanc)
 
