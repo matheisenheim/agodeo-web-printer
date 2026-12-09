@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.7] — 2026-12-09
+- **Cycles de préchauffe à 0,5 s** (`HEAD_TEMP.pollMs: 2000 → 500`) et **avance de 32 steps (A3) uniquement si la température est dans la plage 40–60 °C** (plus d'avance systématique en fin de boucle) : si la plage est atteinte après préchauffe, on avance de 32 steps pour compenser les reculs A4, puis l'impression se lance normalement
+
 ## [3.3.6] — 2026-12-09
 - **Avance de compensation systématique** : l'avance de 32 steps (`A3`) n'est plus conditionnée à la température atteinte dans la plage — elle est envoyée dès qu'au moins un cycle de préchauffe a eu lieu (même en cas de timeout à 30 s), avec un délai de 300 ms et un log explicite de la trame, pour compenser les reculs `A4`. Cause probable du « papier qui n'avance pas » : si la tête n'atteignait jamais 40 °C, la condition précédente était fausse et aucune avance n'était envoyée
 
