@@ -15,7 +15,6 @@ function isChecked(id, def = true) {
   const el = document.getElementById(id);
   return el ? el.checked : def;
 }
-const LAST_KEY = 'pawprint-last-device';
 const printer = new CatPrinter();
 let currentSource = null;
 let imageBusy = false;
@@ -413,23 +412,10 @@ function afterConnect() {
   $('connStatus').textContent = `Connecté : ${printer.device.name || printer.device.id}`;
   $('btnConnect').disabled = true;
   $('btnDisconnect').disabled = false;
-  try {
-    localStorage.setItem(LAST_KEY, JSON.stringify({ id: printer.device.id, name: printer.device.name || '' }));
-  } catch (e) {}
-  showReconnectButton();
   refreshPreview();
   refreshState();
   refreshPrinterInfo();
   printer.startStatusPolling(30000);
-}
-
-function showReconnectButton() {
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); } catch (e) {}
-  if (saved && saved.id) {
-    $('btnReconnect').hidden = false;
-    $('reconnectLabel').textContent = saved.name || saved.id;
-  }
 }
 
 $('btnConnect').addEventListener('click', async () => {
@@ -443,19 +429,6 @@ $('btnConnect').addEventListener('click', async () => {
       msg += ' — ferme l\'app FunPrint sur ton téléphone (une seule connexion à la fois), éteins puis rallume l\'imprimante, recharge cette page, puis réessaie.';
     }
     $('connStatus').textContent = `Erreur de connexion : ${msg}`;
-  }
-});
-
-$('btnReconnect').addEventListener('click', async () => {
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); } catch (e) {}
-  if (!saved || !saved.id) return;
-  try {
-    $('connStatus').textContent = `Reconnexion à ${saved.name || saved.id}…`;
-    await printer.reconnect(saved.id);
-    afterConnect();
-  } catch (e) {
-    $('connStatus').textContent = `Erreur de reconnexion : ${e.message}`;
   }
 });
 
@@ -1465,7 +1438,6 @@ function checkEnvironment() {
       if (!ok) $('connStatus').textContent = 'Bluetooth éteint ou indisponible sur cet appareil : active-le, puis recharge la page.';
     })
     .catch(() => {});
-  showReconnectButton();
   buildTemplateUI();
   refreshPreview();
 }

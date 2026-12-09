@@ -7,7 +7,7 @@ Application web **100 % locale et statique** (aucun serveur backend, aucune donn
 - **MXW01** (ton Agodeo) : trames `22 21 … FF`, commandes sur `AE01`, réponses sur `AE02`, image sur `AE03`
 - **cat classique** (GB01, GT01…) : trames `51 78 … FF`, tout sur `AE01`/`AE02`
 
-L'application permet de se connecter depuis le navigateur, lire l'état (papier, batterie, température, surchauffe), imprimer du **texte**, une **image/photo** (bitmap 384 px, dithering Floyd-Steinberg optionnel) ou un **QR code généré localement**, régler la densité et le mode (mono / 16 gris), et avancer le papier. Elle est **installable comme une appli (PWA)** et se **reconnecte en un clic** au dernier appareil.
+L'application permet de se connecter depuis le navigateur, lire l'état (papier, batterie, température, surchauffe), imprimer du **texte**, une **image/photo** (bitmap 384 px, dithering Floyd-Steinberg optionnel) ou un **QR code généré localement**, régler la densité et le mode (mono / 16 gris), et avancer le papier. Elle est **installable comme une appli (PWA)**.
 
 L'interface est organisée en **5 onglets** (barre du bas) : **🏠 Accueil** (connexion BLE + message d'infos de l'imprimante une fois connectée : état, batterie, température, firmware, compteur A7), **✏️ Contenu** (texte / image / QR / modèles + aperçu + impression), **📷 Photo** (appareil photo : zoom, flash, switch caméra, minuteur, grille 3×3, réglages manuels, télécharger/imprimer), **🎞️ Photobooth** (plein écran, impression directe de la photo) et **🛠️ Admin en dernier, tout à droite** (état / infos B0-B1-A7, annuler l'impression, avancer le papier, sonde USB, labo protocole, journal BLE).
 
@@ -133,7 +133,6 @@ L'onglet **Modèles** propose des cadres vectoriels dessinés sur le canvas (384
 - **Bandeau branche de thé** : branche feuillue en haut du cadre, nom centré
 
 En mode **4 bits / 16 gris (HD)**, l'ombre portée du cadre sort en vrais dégradés (bas-relief réel) ; en mode 1 bit, elle est seuillée/hachurée.
-5. Si un appareil a déjà été connecté, le bouton **« Reconnecter à … »** ré-établit la liaison en un clic (sans repasser par le sélecteur), grâce aux autorisations conservées par le navigateur (`localStorage` + `navigator.bluetooth.getDevices()`).
 6. Tant que l'imprimante est connectée, son **état est ré-interrogé toutes les 30 s** (`A1`) : batterie, température, erreurs — avec une alerte ⚠ sous 20 % de batterie.
 
 ### Paramètres réglables
