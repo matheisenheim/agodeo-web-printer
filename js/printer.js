@@ -302,6 +302,17 @@ export class CatPrinter {
     return raw && raw.length > 4 ? raw[4] : null;
   }
 
+  async _waitIdle(maxMs = 10000, context = '') {
+    let raw = await this.getStatusRaw();
+    const start = Date.now();
+    while (raw && raw[0] !== 0 && Date.now() - start < maxMs) {
+      await sleep(500);
+      raw = await this.getStatusRaw();
+      if (raw && raw[0] !== 0) this.onLog(`moteur encore actif (${mxwStatusToText(raw)}) — attente arrêt ${context}…`);
+    }
+    return raw;
+  }
+
   async preheatHead(rows = HEAD_TEMP.preheatRows) {
     if (!this.isMxw) return null;
     const line = new Uint8Array(LINE_BYTES).fill(0xff);
@@ -332,6 +343,7 @@ export class CatPrinter {
       this.onLog(`température de la tête : ${temp === null ? 'inconnue' : `${temp}°C`}`);
     }
     if (didPreheat) {
+      await this._waitIdle(10000, 'avant A3 de compensation');
       await sleep(300);
       await this.feed(HEAD_TEMP.preheatCompensate);
       this.onLog(`avance de ${HEAD_TEMP.preheatCompensate} steps (A3) pour compenser les reculs A4 (température finale : ${temp === null ? 'inconnue' : `${temp}°C`}, plage visée ${minTemp}–${maxTemp}°C ${temp !== null && temp >= minTemp && temp <= maxTemp ? 'atteinte' : 'non atteinte (timeout)'}) — lancement de l'impression`);
@@ -393,14 +405,9 @@ export class CatPrinter {
     const feedLines = opts.feed ?? 50;
     const mode = opts.mode ?? 0;
     const bytesPerRow = mode === 2 ? 192 : LINE_BYTES;
-    let raw = await this.getStatusRaw();
+    const raw = await this.getStatusRaw();
     this.onLog(`état avant impression : ${raw ? mxwStatusToText(raw) : 'inconnu (pas de réponse A1)'}`);
-    const waitStart = Date.now();
-    while (raw && raw[0] !== 0 && Date.now() - waitStart < 10000) {
-      await sleep(500);
-      raw = await this.getStatusRaw();
-      if (raw && raw[0] !== 0) this.onLog(`moteur encore actif (${mxwStatusToText(raw)}) — attente arrêt avant A9…`);
-    }
+    await this._waitIdle(10000, 'avant A9');
     await this.send(MXW.intensity, Uint8Array.from([intensity]));
     await sleep(100);
     const height = lines.length;

@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.22] — 2026-12-09
+- **Fix « A3 de 200 envoyée mais papier immobile »** : l'avance de compensation était envoyée juste après le recul A4, alors que l'état A1 était encore « avance du papier » (0x02) — le firmware ignore les commandes moteur tant que le moteur tourne (même cause que le A9 refusé). Nouvelle méthode `_waitIdle()` (poll A1 jusqu'à veille 0x00, 0,5 s, timeout 10 s), utilisée avant **A9** (dans `_printMxw`) et avant **l'avance A3** de compensation dans `waitForHeadTemp()`
+
 ## [3.3.21] — 2026-12-09
 - **Avance A3 de 200 steps dès qu'un cycle de préchauffe a eu lieu** (`didPreheat`), même si la plage 40–60 °C n'est pas atteinte au timeout de 30 s — sinon (tête qui stagne à ~33 °C) les reculs A4 n'étaient jamais compensés et aucune avance n'était envoyée. Le log indique si la plage était atteinte ou non
 
