@@ -46,7 +46,6 @@ Web Bluetooth n'est disponible qu'en **HTTPS** ou sur **`http://localhost` / `ht
 ```bash
 git clone https://github.com/matheisenheim/agodeo-web-printer.git
 cd agodeo-web-printer
-git checkout vibe/agodeo-web-printer-7ead01
 python serve.py                 # recommandé : Cache-Control no-store, aucun 304 en dev
 # ou à défaut :
 python -m http.server 8000      # Windows
@@ -63,7 +62,7 @@ Alternatives : `npx serve .`, ou VS Code → clic droit sur `index.html` → « 
 
 Sur téléphone, Web Bluetooth exige un **contexte sécurisé (HTTPS)** — `localhost` ne désigne pas le PC. Trois méthodes :
 
-1. **GitHub Pages (recommandé)** : activer Pages sur la branche `vibe/agodeo-web-printer-7ead01` — [Settings → Pages](https://github.com/matheisenheim/agodeo-web-printer/settings/pages) → Source « Deploy from a branch » → branche `vibe/agodeo-web-printer-7ead01` → dossier `/ (root)` → Save. Après 1–2 min, l'app est servie en HTTPS sur **https://matheisenheim.github.io/agodeo-web-printer/**
+1. **GitHub Pages (recommandé)** : activer Pages sur la branche `main` — [Settings → Pages](https://github.com/matheisenheim/agodeo-web-printer/settings/pages) → Source « Deploy from a branch » → branche `main` → dossier `/ (root)` → Save. Après 1–2 min, l'app est servie en HTTPS sur **https://matheisenheim.github.io/agodeo-web-printer/**
 2. **adb reverse** : téléphone branché en USB au PC (débogage USB activé) → `adb reverse tcp:8000 tcp:8000`, lancer `python -m http.server 8000` sur le PC, puis ouvrir `http://localhost:8000` dans Chrome Android (`localhost` = contexte sécurisé)
 3. **Flag Chrome Android** : `chrome://flags/#unsafely-treat-insecure-origin-as-secure` → saisir `http://<IP-du-PC>:8000`, ouvrir cette URL dans Chrome
 
@@ -79,8 +78,8 @@ Depuis le dossier du projet, sans modifier les fichiers toi-même :
 
 ```bash
 git fetch origin
-git checkout vibe/agodeo-web-printer-7ead01   # seulement la première fois
-git pull origin vibe/agodeo-web-printer-7ead01
+git checkout main   # seulement la première fois
+git pull origin main
 ```
 
 Puis recharge la page avec **Ctrl+F5** (sinon le cache garde l'ancien JS) et vérifie le numéro de version affiché en haut de la page.

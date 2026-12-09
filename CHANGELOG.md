@@ -3,6 +3,9 @@
 Historique de toutes les versions de **agodeo-web-printer**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.2.30] — 2026-12-09
+- **Branche unique `main`** : suppression des branches `vibe/…` (PR #1 et #2 déjà mergées) → README ne cite plus que `main` (clone, Pages, mise à jour) et workflow CI déclenché sur `main` uniquement
+
 ## [3.2.29] — 2026-11-26
 - **Attente de la température optimale de la tête avant impression** (case « Attendre la température optimale de la tête (40–60 °C) avant d'imprimer », onglet ✏️ Contenu) : si cochée, `printCurrent()` appelle `waitForHeadTemp()` avant `printLines()` — lecture de la température via A1 (octet 4, °C), plage visée **40–60 °C** (`HEAD_TEMP` dans `protocol.js`), timeout 30 s. **Préchauffe active** : si la tête est < 40 °C, `preheatHead()` imprime 6 lignes noires (`0xFF`) à énergie max puis rétracte le papier (A4, 64 steps) pour ne rien gaspiller, puis re-lit A1 toutes les 1,5 s ; si la tête est > 60 °C (risque surchauffe), attente passive du refroidissement. Sans effet sur les modèles « cat » classiques (pas de capteur de température → `getHeadTemp()` renvoie `null`, impression lancée quand même)
 

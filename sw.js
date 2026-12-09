@@ -1,4 +1,4 @@
-const CACHE = 'agodeo-web-printer-v3.2.29';
+const CACHE = 'agodeo-web-printer-v3.2.30';
 const ASSETS = [
   './',
   'index.html',
