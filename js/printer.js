@@ -399,7 +399,7 @@ export class CatPrinter {
     while (raw && raw[0] !== 0 && Date.now() - waitStart < 10000) {
       await sleep(500);
       raw = await this.getStatusRaw();
-      this.onLog(`moteur encore actif (${raw ? mxwStatusToText(raw) : 'inconnu'}) — attente arrêt avant A9…`);
+      if (raw && raw[0] !== 0) this.onLog(`moteur encore actif (${mxwStatusToText(raw)}) — attente arrêt avant A9…`);
     }
     await this.send(MXW.intensity, Uint8Array.from([intensity]));
     await sleep(100);
