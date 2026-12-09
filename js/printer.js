@@ -303,9 +303,7 @@ export class CatPrinter {
     const line = new Uint8Array(LINE_BYTES).fill(0xff);
     const lines = Array.from({ length: rows }, () => line);
     await this._printMxw(lines, { energy: 65535, feed: 0, mode: 0 });
-    await sleep(200);
-    await this.send(MXW.retract, Uint8Array.from([HEAD_TEMP.preheatRetract & 0xff, (HEAD_TEMP.preheatRetract >> 8) & 0xff]));
-    this.onLog(`préchauffe : ${rows} lignes noires imprimées puis rétractées (A4)`);
+    this.onLog(`préchauffe : ${rows} lignes noires réécrites (pas de rétraction du papier)`);
     return this.getHeadTemp();
   }
 
@@ -316,13 +314,11 @@ export class CatPrinter {
     this.onLog(`température de la tête : ${temp === null ? 'inconnue' : `${temp}°C`} (plage visée ${minTemp}–${maxTemp}°C)`);
     while (temp !== null && Date.now() - start < maxWaitMs) {
       if (temp >= minTemp && temp <= maxTemp) break;
-      if (temp < minTemp) temp = await this.preheatHead();
+      if (temp < minTemp) await this.preheatHead();
       else this.onLog(`tête trop chaude (${temp}°C > ${maxTemp}°C) — attente du refroidissement…`);
-      if (temp === null || temp < minTemp || temp > maxTemp) {
-        await sleep(1500);
-        temp = await this.getHeadTemp();
-        this.onLog(`température de la tête : ${temp === null ? 'inconnue' : `${temp}°C`}`);
-      }
+      await sleep(HEAD_TEMP.pollMs);
+      temp = await this.getHeadTemp();
+      this.onLog(`température de la tête : ${temp === null ? 'inconnue' : `${temp}°C`}`);
     }
     return temp;
   }
