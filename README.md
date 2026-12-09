@@ -1,4 +1,4 @@
-# Agodeo Web Printer
+# PawPrint
 
 Application web **100 % locale et statique** (aucun serveur backend, aucune donnée envoyée sur Internet) pour piloter en Bluetooth Low Energy (BLE) les mini imprimantes thermiques de poche 57 mm compatibles **FunPrint / Agodeo** (famille « cat printer ») : MXW01 (Agodeo), C9/C15/C17/C20, X1/X2, GB01/GB02/GB03, GT01 et clones.
 

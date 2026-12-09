@@ -15,7 +15,7 @@ function isChecked(id, def = true) {
   const el = document.getElementById(id);
   return el ? el.checked : def;
 }
-const LAST_KEY = 'agodeo-last-device';
+const LAST_KEY = 'pawprint-last-device';
 const printer = new CatPrinter();
 let currentSource = null;
 let imageBusy = false;
@@ -35,7 +35,7 @@ printer.onLog = (msg) => {
   log.scrollTop = log.scrollHeight;
 };
 
-printer.onLog(`agodeo-web-printer v${APP_VERSION}`);
+printer.onLog(`PawPrint v${APP_VERSION}`);
 
 printer.onState = (flags, text) => {
   const warn = printer.lastBattery !== null && printer.lastBattery !== undefined && printer.lastBattery < 20

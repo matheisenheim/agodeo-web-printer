@@ -1,7 +1,10 @@
 # Changelog
 
-Historique de toutes les versions de **agodeo-web-printer**, de la plus récente à la plus ancienne.
+Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
+
+## [3.3.0] — 2026-12-09
+- **Renommage de l'application en « PawPrint »** : `<title>` et h1 (`index.html`), `manifest.webmanifest` (name/short_name/description), `package.json` (name `pawprint`), cache service worker `pawprint-v3.3.0`, clé localStorage `pawprint-last-device`, log de démarrage et texte de la page de test. Le dépôt GitHub garde son nom `agodeo-web-printer` (les URLs ne changent pas)
 
 ## [3.2.30] — 2026-12-09
 - **Branche unique `main`** : suppression des branches `vibe/…` (PR #1 et #2 déjà mergées) → README ne cite plus que `main` (clone, Pages, mise à jour) et workflow CI déclenché sur `main` uniquement

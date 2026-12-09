@@ -309,7 +309,7 @@ export function renderTestCard(w, version) {
   ctx.font = 'bold 30px sans-serif';
   ctx.fillText('PAGE DE TEST', w / 2, 24);
   ctx.font = '15px sans-serif';
-  ctx.fillText(`agodeo-web-printer v${version} — ${new Date().toLocaleString('fr-FR')}`, w / 2, 62);
+  ctx.fillText(`PawPrint v${version} — ${new Date().toLocaleString('fr-FR')}`, w / 2, 62);
   const sq = 24;
   for (let y = 0; y < 4; y++) {
     for (let x = 0; x < 8; x++) {

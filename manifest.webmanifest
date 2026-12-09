@@ -1,7 +1,7 @@
 {
-  "name": "Agodeo Web Printer",
-  "short_name": "Agodeo Print",
-  "description": "Imprimer texte, images et QR codes sur mini imprimante thermique BLE (Agodeo / FunPrint MXW01)",
+  "name": "PawPrint",
+  "short_name": "PawPrint",
+  "description": "Imprimer texte, images et QR codes sur mini imprimante thermique BLE 57 mm (MXW01 / cat printer)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
