@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.13] — 2026-12-09
+- **Avance de compensation portée à 128 lignes** (`HEAD_TEMP.preheatCompensate: 64 → 128`, `A3`) quand la plage 40–60 °C est atteinte — blanc plus large (~2 cycles de préchauffe) entre la zone noircie des cycles et le contenu imprimé
+
 ## [3.3.12] — 2026-12-09
 - **Fix log attente moteur** : le message « moteur encore actif » n'est plus affiché quand l'état A1 est déjà redevenu « veille » (0x00) après la relecture — la boucle sortait correctement, seul le log était trompeur. Note : `crcOk=false` sur les réponses A1/A7 est normal sur MXW01 (dir=0x03, fin de trame en `00 00`), le payload est utilisé quand même
 
