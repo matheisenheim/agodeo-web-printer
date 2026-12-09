@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.11] — 2026-12-09
+- **Zone de préchauffe portée à 48 lignes noires** (`HEAD_TEMP.preheatRows: 12 → 48`) par cycle de 0,5 s — chauffe plus large pour monter plus vite dans la plage 40–60 °C
+
 ## [3.3.10] — 2026-12-09
 - **Zone de préchauffe réduite à 12 lignes noires** (`HEAD_TEMP.preheatRows: 24 → 12`) par cycle de 0,5 s — chauffe plus douce, moins de papier consommé par cycle
 
