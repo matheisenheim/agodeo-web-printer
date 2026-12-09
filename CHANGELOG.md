@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.19] — 2026-12-09
+- **Recul A4 à 20 steps** (`preheatRetract: 18 → 20`) et **avance finale A3 à 200 steps** (`preheatCompensate: 58 → 200`) quand la plage 40–60 °C est atteinte
+
 ## [3.3.18] — 2026-12-09
 - **Recul A4 réduit à 18 steps** (`preheatRetract: 24 → 18`) ; avance finale `A3` ajustée à **58** (`preheatCompensate: 64 → 58` = 18 pour sortir de la zone noire + 40 points/5 mm de blanc)
 
