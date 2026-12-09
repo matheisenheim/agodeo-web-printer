@@ -331,10 +331,10 @@ export class CatPrinter {
       temp = await this.getHeadTemp();
       this.onLog(`température de la tête : ${temp === null ? 'inconnue' : `${temp}°C`}`);
     }
-    if (didPreheat && temp !== null && temp >= minTemp && temp <= maxTemp) {
+    if (didPreheat) {
       await sleep(300);
       await this.feed(HEAD_TEMP.preheatCompensate);
-      this.onLog(`température OK (${temp}°C) — avance de ${HEAD_TEMP.preheatCompensate} steps (A3) pour compenser les reculs A4, puis lancement de l'impression`);
+      this.onLog(`avance de ${HEAD_TEMP.preheatCompensate} steps (A3) pour compenser les reculs A4 (température finale : ${temp === null ? 'inconnue' : `${temp}°C`}, plage visée ${minTemp}–${maxTemp}°C ${temp !== null && temp >= minTemp && temp <= maxTemp ? 'atteinte' : 'non atteinte (timeout)'}) — lancement de l'impression`);
     }
     return temp;
   }

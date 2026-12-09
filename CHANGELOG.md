@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.21] — 2026-12-09
+- **Avance A3 de 200 steps dès qu'un cycle de préchauffe a eu lieu** (`didPreheat`), même si la plage 40–60 °C n'est pas atteinte au timeout de 30 s — sinon (tête qui stagne à ~33 °C) les reculs A4 n'étaient jamais compensés et aucune avance n'était envoyée. Le log indique si la plage était atteinte ou non
+
 ## [3.3.20] — 2026-12-09
 - **Bouton « Reconnecter à … » supprimé** de la page d'accueil (ne fonctionnait pas) : bouton retiré de `index.html`, handler + `showReconnectButton()` + sauvegarde `localStorage` (`LAST_KEY`) retirés de `app.js`, mentions enlevées du README. La méthode `CatPrinter.reconnect()` reste disponible dans `js/printer.js`
 
