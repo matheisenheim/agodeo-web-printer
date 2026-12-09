@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.14] — 2026-12-09
+- **Avance de compensation réglée à 56 lignes** (`HEAD_TEMP.preheatCompensate: 128 → 56`, `A3`) : avec le recul de 16 steps (A4) du dernier cycle, cela donne exactement **5 mm de blanc** (40 lignes à 8 pts/mm) entre la fin de la zone de préchauffe et le début de l'impression
+
 ## [3.3.13] — 2026-12-09
 - **Avance de compensation portée à 128 lignes** (`HEAD_TEMP.preheatCompensate: 64 → 128`, `A3`) quand la plage 40–60 °C est atteinte — blanc plus large (~2 cycles de préchauffe) entre la zone noircie des cycles et le contenu imprimé
 
