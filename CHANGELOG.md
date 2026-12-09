@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.16] — 2026-12-09
+- **Recul réduit pour ne plus faire sortir le papier de la tête** : `preheatRows: 48 → 24` et `preheatRetract: 48 → 24` (`A4`) — les zones de préchauffe restent superposées sur une même zone (recul = lignes imprimées), avec un recul deux fois moindre. Avance finale `preheatCompensate: 88 → 64` (`A3` = 24 pour sortir de la zone noire + 40 points/5 mm de blanc)
+
 ## [3.3.15] — 2026-12-09
 - **Zones de préchauffe superposées** : `preheatRetract: 16 → 48` (`A4`) — le recul égale les 48 lignes imprimées, chaque cycle réimprime au même endroit (une seule zone noire au lieu de N zones décalées). **Avance finale `preheatCompensate: 56 → 88`** (`A3`) = 48 pour sortir de la zone noire + 40 points (5 mm à 8 pts/mm) de blanc avant l'impression, qui ne démarre donc plus dans une zone de préchauffe
 
