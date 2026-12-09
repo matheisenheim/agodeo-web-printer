@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.2] — 2026-12-09
+- **Nouvelle icône « PawPrint »** : empreinte de patte (4 coussinets + coussinet principal, chocolat `#5d3a26`) sur fond crème arrondi `#faf4ec`, avec une bande de papier terracotta `#c96f4a` en haut (2 lignes imprimées) — `icon-192.png` et `icon-512.png` régénérés (déjà référencés par `manifest.webmanifest`)
+
 ## [3.3.1] — 2026-12-09
 - **Titre de l'app simplifié** : le h1 n'affiche plus que « PawPrint » (la mention « mini imprimante Agodeo / FunPrint » est retirée du titre ; `<title>` = « PawPrint » depuis v3.3.0)
 
