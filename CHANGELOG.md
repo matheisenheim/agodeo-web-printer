@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.9] — 2026-12-09
+- **Avance de compensation portée à 64 steps** (`HEAD_TEMP.preheatCompensate: 32 → 64`, `A3`) quand la plage 40–60 °C est atteinte après préchauffe
+
 ## [3.3.8] — 2026-12-09
 - **Fix « A9 refusé (01) » pendant la préchauffe** : `_printMxw()` attend désormais que l'état A1 repasse à « veille » (0x00) avant d'envoyer la demande d'impression — poll A1 toutes les 0,5 s, timeout 10 s. Cause : après le recul A4 de 16 steps, le moteur était encore en « avance du papier » (0x02) quand A9 était envoyé, et le firmware refuse l'impression tant que le moteur tourne. Nouvelle méthode `getStatusRaw()` (A1 brut), `getHeadTemp()` réutilise A1
 
