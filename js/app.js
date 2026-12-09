@@ -3,7 +3,7 @@ import { textSource, imageSource, renderSourceToLines, drawPreview } from './ima
 import { qrSource } from './qr.js';
 import { TEMPLATES, templateSource, testCardSource } from './templates.js';
 import { startCamera, stopCamera, cameraRunning, captureFrame, captureStill, blobToStill, openCaptureStream, captureBlobFromTrack, applyAdvancedToTrack, waitAppliedExposure, accumulateLongExposure, measureLuma, stopStream, listCameras, currentFacing, currentDeviceId, torchSupported, torchIsOn, setTorch, setFocusMode, focusAt, zoomCaps, setZoom, trackCaps, trackSettings, applyAdvanced } from './photobooth.js';
-import { APP_VERSION, formatQueryCount } from './protocol.js';
+import { APP_VERSION, formatQueryCount, HEAD_TEMP } from './protocol.js';
 import { FILTERS } from './filters.js';
 
 const $ = (id) => document.getElementById(id);
@@ -545,6 +545,12 @@ async function printCurrent() {
     const mode = currentMode();
     const lines = renderSourceToLines(currentSource, { mode, dither: currentDither() });
     notify(`Impression de ${lines.length} lignes (mode ${mode === 2 ? '4 bits / 16 gris — HD' : '1 bit mono'})…`);
+    if (isChecked('waitHeadTemp', false)) {
+      const t = await printer.waitForHeadTemp();
+      notify(t === null
+        ? 'Température de la tête indisponible (modèle non MXW01 ?) — impression lancée quand même.'
+        : `Tête à ${t}°C (plage visée ${HEAD_TEMP.min}–${HEAD_TEMP.max}°C) — lancement de l'impression…`);
+    }
     const n = await printer.printLines(lines, {
       energy: Number(val('energy', '49152')),
       feed: isChecked('autoFeed', false) ? Number(val('feedSteps', '50')) || 50 : 0,

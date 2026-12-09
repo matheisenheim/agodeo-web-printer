@@ -17,6 +17,7 @@ import {
   mxwStatusToText,
   formatQueryCount,
   hex,
+  HEAD_TEMP,
 } from './protocol.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -288,6 +289,42 @@ export class CatPrinter {
     if (!resp) return null;
     const flags = resp.payload[0] || 0;
     return { flags, text: stateToText(flags) };
+  }
+
+  async getHeadTemp() {
+    if (!this.isMxw) return null;
+    const resp = await this._request(MXW.status, Uint8Array.from([0x00]), 2500);
+    if (!resp || resp.payload.length <= 4) return null;
+    return resp.payload[4];
+  }
+
+  async preheatHead(rows = HEAD_TEMP.preheatRows) {
+    if (!this.isMxw) return null;
+    const line = new Uint8Array(LINE_BYTES).fill(0xff);
+    const lines = Array.from({ length: rows }, () => line);
+    await this._printMxw(lines, { energy: 65535, feed: 0, mode: 0 });
+    await sleep(200);
+    await this.send(MXW.retract, Uint8Array.from([HEAD_TEMP.preheatRetract & 0xff, (HEAD_TEMP.preheatRetract >> 8) & 0xff]));
+    this.onLog(`préchauffe : ${rows} lignes noires imprimées puis rétractées (A4)`);
+    return this.getHeadTemp();
+  }
+
+  async waitForHeadTemp(minTemp = HEAD_TEMP.min, maxTemp = HEAD_TEMP.max, maxWaitMs = HEAD_TEMP.maxWaitMs) {
+    if (!this.isMxw) return null;
+    const start = Date.now();
+    let temp = await this.getHeadTemp();
+    this.onLog(`température de la tête : ${temp === null ? 'inconnue' : `${temp}°C`} (plage visée ${minTemp}–${maxTemp}°C)`);
+    while (temp !== null && Date.now() - start < maxWaitMs) {
+      if (temp >= minTemp && temp <= maxTemp) break;
+      if (temp < minTemp) temp = await this.preheatHead();
+      else this.onLog(`tête trop chaude (${temp}°C > ${maxTemp}°C) — attente du refroidissement…`);
+      if (temp === null || temp < minTemp || temp > maxTemp) {
+        await sleep(1500);
+        temp = await this.getHeadTemp();
+        this.onLog(`température de la tête : ${temp === null ? 'inconnue' : `${temp}°C`}`);
+      }
+    }
+    return temp;
   }
 
   async cancel() {

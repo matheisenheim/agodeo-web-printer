@@ -1,4 +1,4 @@
-export const APP_VERSION = '3.2.28';
+export const APP_VERSION = '3.2.29';
 
 export const SERVICE_UUID = '0000ae30-0000-1000-8000-00805f9b34fb';
 export const CHAR_WRITE_UUID = '0000ae01-0000-1000-8000-00805f9b34fb';
@@ -50,6 +50,8 @@ export const STATE = {
   lowBattery: 0x08,
   busy: 0x80,
 };
+
+export const HEAD_TEMP = { min: 40, max: 60, maxWaitMs: 30000, preheatRows: 6, preheatRetract: 64 };
 
 export const MXW_STATE = ['veille', 'impression en cours', 'avance du papier', 'éjection'];
 export const MXW_ERROR = {
