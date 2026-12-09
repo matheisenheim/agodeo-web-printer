@@ -1,6 +1,6 @@
 {
   "name": "pawprint",
-  "version": "3.3.4",
+  "version": "3.3.5",
   "private": true,
   "type": "module",
   "description": "App web locale (Web Bluetooth) pour mini imprimantes thermiques Agodeo/FunPrint (protocoles MXW01 et cat)",

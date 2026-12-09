@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.5] — 2026-12-09
+- **Compensation du recul après préchauffe** : si au moins un cycle de préchauffe a eu lieu et que la tête est dans la plage 40–60 °C, `waitForHeadTemp()` envoie une **avance de 32 steps** (`A3`, `HEAD_TEMP.preheatCompensate`) avant de rendre la main à l'impression réelle — le contenu ne démarre donc pas dans la zone noircie/reculée des cycles de chauffe
+
 ## [3.3.4] — 2026-12-09
 - **Préchauffe renforcée** : zone d'impression élargie à **24 lignes noires** (`HEAD_TEMP.preheatRows`, au lieu de 6) pour monter plus haut en température, et **recul du papier rétabli à 16 steps** (`HEAD_TEMP.preheatRetract`, `A4`) après chaque cycle — la boucle toutes les 2 s avec analyse `A1` est inchangée
 

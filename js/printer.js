@@ -313,14 +313,23 @@ export class CatPrinter {
     if (!this.isMxw) return null;
     const start = Date.now();
     let temp = await this.getHeadTemp();
+    let didPreheat = false;
     this.onLog(`température de la tête : ${temp === null ? 'inconnue' : `${temp}°C`} (plage visée ${minTemp}–${maxTemp}°C)`);
     while (temp !== null && Date.now() - start < maxWaitMs) {
       if (temp >= minTemp && temp <= maxTemp) break;
-      if (temp < minTemp) await this.preheatHead();
-      else this.onLog(`tête trop chaude (${temp}°C > ${maxTemp}°C) — attente du refroidissement…`);
+      if (temp < minTemp) {
+        await this.preheatHead();
+        didPreheat = true;
+      } else {
+        this.onLog(`tête trop chaude (${temp}°C > ${maxTemp}°C) — attente du refroidissement…`);
+      }
       await sleep(HEAD_TEMP.pollMs);
       temp = await this.getHeadTemp();
       this.onLog(`température de la tête : ${temp === null ? 'inconnue' : `${temp}°C`}`);
+    }
+    if (didPreheat && temp !== null && temp >= minTemp && temp <= maxTemp) {
+      await this.feed(HEAD_TEMP.preheatCompensate);
+      this.onLog(`température OK (${temp}°C) — avance de ${HEAD_TEMP.preheatCompensate} steps (A3) pour compenser les reculs A4 des cycles de préchauffe`);
     }
     return temp;
   }
