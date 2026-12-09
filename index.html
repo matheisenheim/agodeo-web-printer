@@ -123,7 +123,7 @@
       <div class="row">
         <label><input id="waitHeadTemp" type="checkbox"> Attendre la température optimale de la tête (40–60 °C) avant d'imprimer</label>
       </div>
-      <p class="hint">Préchauffe active (MXW01) : tant que la tête est sous 40 °C, des lignes noires sont réécrites toutes les 2 s et la température est ré-analysée (A1) à chaque cycle, jusqu'à entrer dans la plage 40–60 °C avant le lancement ; si elle dépasse 60 °C, on attend qu'elle refroidisse. Sans effet sur les modèles « cat » classiques (pas de capteur de température de tête).</p>
+      <p class="hint">Préchauffe active (MXW01) : tant que la tête est sous 40 °C, 24 lignes noires sont réécrites toutes les 2 s (puis recul de 16 steps, A4) et la température est ré-analysée (A1) à chaque cycle, jusqu'à entrer dans la plage 40–60 °C avant le lancement ; si elle dépasse 60 °C, on attend qu'elle refroidisse. Sans effet sur les modèles « cat » classiques (pas de capteur de température de tête).</p>
       <p class="hint">DPI : fixe à ~203 dpi réels (384 points sur 57 mm) — non modifiable, c'est la tête d'impression.</p>
       <h3>Aperçu (384 px)</h3>
       <canvas id="preview" width="384"></canvas>

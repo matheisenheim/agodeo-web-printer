@@ -303,7 +303,9 @@ export class CatPrinter {
     const line = new Uint8Array(LINE_BYTES).fill(0xff);
     const lines = Array.from({ length: rows }, () => line);
     await this._printMxw(lines, { energy: 65535, feed: 0, mode: 0 });
-    this.onLog(`préchauffe : ${rows} lignes noires réécrites (pas de rétraction du papier)`);
+    await sleep(200);
+    await this.send(MXW.retract, Uint8Array.from([HEAD_TEMP.preheatRetract & 0xff, (HEAD_TEMP.preheatRetract >> 8) & 0xff]));
+    this.onLog(`préchauffe : ${rows} lignes noires écrites puis recul de ${HEAD_TEMP.preheatRetract} steps (A4)`);
     return this.getHeadTemp();
   }
 
