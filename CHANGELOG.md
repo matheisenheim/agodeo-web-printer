@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.26] — 2026-12-09
+- **Avance finale A3 à 10 steps** (`preheatCompensate: 20 → 10`)
+
 ## [3.3.25] — 2026-12-09
 - **Avance finale A3 réduite à 20 steps** (`preheatCompensate: 48 → 20`) — compense uniquement le recul A4 de 20, l'impression reprend donc juste après la zone de préchauffe (les zones de préchauffe étant visuellement superposées, l'avance de 48 avançait le papier de beaucoup trop)
 
