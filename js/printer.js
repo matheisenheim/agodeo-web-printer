@@ -317,7 +317,7 @@ export class CatPrinter {
     if (!this.isMxw) return null;
     const line = new Uint8Array(LINE_BYTES).fill(0xff);
     const lines = Array.from({ length: rows }, () => line);
-    await this._printMxw(lines, { energy: 65535, feed: 0, mode: 0 });
+    await this._printMxw(lines, { energy: 65535, feed: 0, mode: 0, minRows: 0 });
     await sleep(200);
     await this.send(MXW.retract, Uint8Array.from([HEAD_TEMP.preheatRetract & 0xff, (HEAD_TEMP.preheatRetract >> 8) & 0xff]));
     this.onLog(`préchauffe : ${rows} lignes noires écrites puis recul de ${HEAD_TEMP.preheatRetract} steps (A4)`);
@@ -417,7 +417,7 @@ export class CatPrinter {
     this.onLog(`ack A9 : ${ack ? (ack.payload[0] === 0 ? 'OK (00)' : `refusé (${hex(ack.payload)})`) : 'aucune réponse (timeout)'}`);
     if (ack && ack.payload[0] !== 0) throw new Error('l\'imprimante a refusé la demande d\'impression (A9)');
     const MIN_ROWS = 90;
-    const totalRows = Math.max(lines.length, MIN_ROWS);
+    const totalRows = Math.max(lines.length, opts.minRows ?? MIN_ROWS);
     const data = new Uint8Array(totalRows * bytesPerRow);
     lines.forEach((l, i) => data.set(l, i * bytesPerRow));
     this.onLog(`envoi de ${data.length} octets de données image sur ${this.dataChar.uuid} (${lines.length} lignes de ${bytesPerRow} octets + padding -> ${totalRows} lignes, mode ${mode})`);

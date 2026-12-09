@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.24] — 2026-12-09
+- **Préchauffe compacte** : `preheatHead()` passe `minRows: 0` à `_printMxw()` — chaque cycle envoie exactement 48 lignes (plus de padding `MIN_ROWS=90`), le papier avance donc de 48 lignes par cycle au lieu de 90 ; les zones noires de préchauffe sont espacées de 28 lignes (48 − recul 20) au lieu de 70
+
 ## [3.3.23] — 2026-12-09
 - **Avance finale A3 ramenée à 48 steps** (`preheatCompensate: 200 → 48`) quand la préchauffe a eu lieu
 
