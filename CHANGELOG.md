@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.33] — 2026-12-09
+- **FAQ** : entrée « Énergie / densité » ajoutée au menu « ❓ Aide / FAQ » — puissance de chauffe de la tête envoyée en % via `A2`, curseur 25–100 %, défaut 49 152 (75 %)
+
 ## [3.3.32] — 2026-12-09
 - **Menu déroulant « ❓ Aide / FAQ »** (`<details>`) dans l'onglet ✏️ Contenu, à la place des hints texte : préchauffe MXW01, DPI fixe 203, FAQ « photo paysage toute petite » (orientation Paysage), « photo tronquée » (blocs 512 + pause 55 °C) et « Copies » (attente < 45 °C)
 
