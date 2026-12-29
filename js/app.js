@@ -517,19 +517,28 @@ async function printCurrent() {
     $('btnCapture').disabled = true;
     const mode = currentMode();
     const lines = renderSourceToLines(currentSource, { mode, dither: currentDither() });
-    notify(`Impression de ${lines.length} lignes (mode ${mode === 2 ? '4 bits / 16 gris — HD' : '1 bit mono'})…`);
-    if (isChecked('waitHeadTemp', false)) {
-      const t = await printer.waitForHeadTemp();
-      notify(t === null
-        ? 'Température de la tête indisponible (modèle non MXW01 ?) — impression lancée quand même.'
-        : `Tête à ${t}°C (plage visée ${HEAD_TEMP.min}–${HEAD_TEMP.max}°C) — lancement de l'impression…`);
+    const copies = Math.max(1, Math.min(50, parseInt(val('copies', '1'), 10) || 1));
+    notify(`Impression de ${lines.length} lignes × ${copies} copie(s) (mode ${mode === 2 ? '4 bits / 16 gris — HD' : '1 bit mono'})…`);
+    for (let i = 0; i < copies; i++) {
+      if (isChecked('waitHeadTemp', false)) {
+        const t = await printer.waitForHeadTemp();
+        notify(t === null
+          ? 'Température de la tête indisponible (modèle non MXW01 ?) — impression lancée quand même.'
+          : `Tête à ${t}°C (plage visée ${HEAD_TEMP.min}–${HEAD_TEMP.max}°C) — lancement de l'impression…`);
+      }
+      if (i > 0) {
+        const t = await printer.waitForHeadCool();
+        notify(t === null
+          ? `Copie ${i + 1}/${copies} lancée sans sonde de température.`
+          : `Tête refroidie à ${t}°C (< ${HEAD_TEMP.betweenCopiesMax}°C) — copie ${i + 1}/${copies}…`);
+      }
+      const n = await printer.printLines(lines, {
+        energy: Number(val('energy', '49152')),
+        feed: isChecked('autoFeed', false) ? Number(val('feedSteps', '50')) || 50 : 0,
+        mode,
+      });
+      notify(`✅ Copie ${i + 1}/${copies} réussie : ${n} lignes envoyées.`);
     }
-    const n = await printer.printLines(lines, {
-      energy: Number(val('energy', '49152')),
-      feed: isChecked('autoFeed', false) ? Number(val('feedSteps', '50')) || 50 : 0,
-      mode,
-    });
-    notify(`✅ Impression réussie : ${n} lignes envoyées.`);
   } catch (e) {
     notify(`❌ L'imprimante ne répond pas / erreur : ${e.message}`);
   } finally {

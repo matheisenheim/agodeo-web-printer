@@ -313,6 +313,19 @@ export class CatPrinter {
     return raw;
   }
 
+  async waitForHeadCool(maxTemp = HEAD_TEMP.betweenCopiesMax, maxWaitMs = HEAD_TEMP.betweenCopiesMaxWaitMs) {
+    if (!this.isMxw) return null;
+    const start = Date.now();
+    let temp = await this.getHeadTemp();
+    this.onLog(`attente refroidissement < ${maxTemp}°C (actuel : ${temp === null ? 'inconnu' : `${temp}°C`})`);
+    while (temp !== null && temp > maxTemp && Date.now() - start < maxWaitMs) {
+      await sleep(HEAD_TEMP.pollMs);
+      temp = await this.getHeadTemp();
+      this.onLog(`température de la tête : ${temp === null ? 'inconnue' : `${temp}°C`} — attente < ${maxTemp}°C…`);
+    }
+    return temp;
+  }
+
   async preheatHead(rows = HEAD_TEMP.preheatRows) {
     if (!this.isMxw) return null;
     const line = new Uint8Array(LINE_BYTES).fill(0xff);
