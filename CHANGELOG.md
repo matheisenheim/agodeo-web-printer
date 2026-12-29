@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.32] — 2026-12-09
+- **Menu déroulant « ❓ Aide / FAQ »** (`<details>`) dans l'onglet ✏️ Contenu, à la place des hints texte : préchauffe MXW01, DPI fixe 203, FAQ « photo paysage toute petite » (orientation Paysage), « photo tronquée » (blocs 512 + pause 55 °C) et « Copies » (attente < 45 °C)
+
 ## [3.3.31] — 2026-12-09
 - **Pause anti-surchauffe entre les blocs** des longues impressions : avant chaque bloc de 512 lignes (sauf le premier), lecture A1 ; si la tête dépasse **55 °C** (`HEAD_TEMP.pauseAbove`), attente du refroidissement sous 45 °C via `waitForHeadCool()` **sans aucune commande moteur** — le papier ne bouge pas et le bloc suivant s'imprime à la suite : pas de discontinuité dans l'image
 

@@ -44,6 +44,9 @@ header .hint { flex-basis: 100%; }
 #btnFullscreen.on { background: var(--brand); border-color: var(--brand); }
 .version { font-size: 12px; font-family: monospace; opacity: 0.7; font-weight: normal; }
 .hint { margin: 0; font-size: 13px; opacity: 0.85; color: var(--muted); }
+details.help { margin: 6px 0; }
+details.help summary { cursor: pointer; font-weight: 600; }
+details.help .hint { margin: 4px 0 4px 12px; }
 header .hint { color: #f0dcc8; }
 main {
   display: block;
