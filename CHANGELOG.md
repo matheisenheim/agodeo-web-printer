@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.30] — 2026-12-09
+- **Plus de troncature des grandes photos** : `printLines()` découpe désormais en blocs de **512 lignes max par A9** (limite du buffer firmware ; `height` LE16 autorise 65535 lignes en théorie mais le firmware tronque au-delà) — une photo haute s'imprime en plusieurs blocs complets, le feed ne s'applique qu'au dernier. Log « bloc i/N » dans le journal BLE
+
 ## [3.3.29] — 2026-12-09
 - **Orientation photo Portrait / Paysage** dans le sous-onglet Image de l'onglet ✏️ Contenu : « Paysage » pivote la photo de 90° (`sourceToCanvas` dans `js/image.js`, propagé au photobooth) — l'aperçu (384 px) montre exactement le rendu imprimé, la photo n'est plus « toute petite » en paysage. S'applique à l'aperçu (`refreshPreview`) et à l'impression (`printCurrent`)
 
