@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.31] — 2026-12-09
+- **Pause anti-surchauffe entre les blocs** des longues impressions : avant chaque bloc de 512 lignes (sauf le premier), lecture A1 ; si la tête dépasse **55 °C** (`HEAD_TEMP.pauseAbove`), attente du refroidissement sous 45 °C via `waitForHeadCool()` **sans aucune commande moteur** — le papier ne bouge pas et le bloc suivant s'imprime à la suite : pas de discontinuité dans l'image
+
 ## [3.3.30] — 2026-12-09
 - **Plus de troncature des grandes photos** : `printLines()` découpe désormais en blocs de **512 lignes max par A9** (limite du buffer firmware ; `height` LE16 autorise 65535 lignes en théorie mais le firmware tronque au-delà) — une photo haute s'imprime en plusieurs blocs complets, le feed ne s'applique qu'au dernier. Log « bloc i/N » dans le journal BLE
 

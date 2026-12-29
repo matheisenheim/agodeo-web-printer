@@ -1,4 +1,4 @@
-const CACHE = 'pawprint-v3.3.30';
+const CACHE = 'pawprint-v3.3.31';
 const ASSETS = [
   './',
   'index.html',

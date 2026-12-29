@@ -418,6 +418,13 @@ export class CatPrinter {
     for (let i = 0; i < lines.length; i += MAX_ROWS) {
       const chunk = lines.slice(i, i + MAX_ROWS);
       const last = i + MAX_ROWS >= lines.length;
+      if (this.isMxw && i > 0) {
+        const t = await this.getHeadTemp();
+        if (t !== null && t > HEAD_TEMP.pauseAbove) {
+          this.onLog(`tête à ${t}°C > ${HEAD_TEMP.pauseAbove}°C — pause entre les blocs, attente < ${HEAD_TEMP.betweenCopiesMax}°C (aucune commande moteur : le papier ne bouge pas, l'image reste continue)`);
+          await this.waitForHeadCool();
+        }
+      }
       this.onLog(`bloc ${Math.floor(i / MAX_ROWS) + 1}/${blocks} : ${chunk.length} lignes${last ? '' : ' — suite au bloc suivant…'}`);
       const o = last ? opts : { ...opts, feed: 0 };
       total += await (this.isMxw ? this._printMxw(chunk, o) : this._printCat(chunk, o));
