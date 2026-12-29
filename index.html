@@ -99,6 +99,13 @@
       <div id="paneImage" hidden>
         <input id="imageInput" type="file" accept="image/*">
         <label><input id="dither" type="checkbox" checked> Dithering Floyd-Steinberg (photos)</label>
+        <label>Orientation
+          <select id="photoOrient">
+            <option value="portrait" selected>Portrait (tel quel)</option>
+            <option value="landscape">Paysage (pivotée 90°)</option>
+          </select>
+        </label>
+        <p class="hint">« Paysage » pivote la photo de 90° : l'aperçu ci-dessous montre exactement ce qui sera imprimé (l'imprimante ne sort que du portrait 384 px).</p>
       </div>
       <div id="paneQr" hidden>
         <input id="qrText" type="text" placeholder="Texte ou URL à encoder en QR code">

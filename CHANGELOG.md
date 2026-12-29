@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.29] — 2026-12-09
+- **Orientation photo Portrait / Paysage** dans le sous-onglet Image de l'onglet ✏️ Contenu : « Paysage » pivote la photo de 90° (`sourceToCanvas` dans `js/image.js`, propagé au photobooth) — l'aperçu (384 px) montre exactement le rendu imprimé, la photo n'est plus « toute petite » en paysage. S'applique à l'aperçu (`refreshPreview`) et à l'impression (`printCurrent`)
+
 ## [3.3.28] — 2026-12-09
 - **Seuil de refroidissement entre copies à 45 °C** (`HEAD_TEMP.betweenCopiesMax: 50 → 45`)
 

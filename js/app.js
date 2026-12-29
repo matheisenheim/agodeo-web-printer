@@ -369,6 +369,9 @@ function refreshPreview() {
     $('btnPrint').disabled = true;
     return;
   }
+  if (currentSource.kind === 'image' || currentSource.kind === 'photobooth') {
+    currentSource.orientation = val('photoOrient', 'portrait');
+  }
   const lines = renderSourceToLines(currentSource, { mode: 0, dither: previewDither() });
   drawPreview($('preview'), lines);
   $('btnPrint').disabled = !printer.connected;
@@ -516,6 +519,9 @@ async function printCurrent() {
     $('btnPrint').disabled = true;
     $('btnCapture').disabled = true;
     const mode = currentMode();
+    if (currentSource.kind === 'image' || currentSource.kind === 'photobooth') {
+      currentSource.orientation = val('photoOrient', 'portrait');
+    }
     const lines = renderSourceToLines(currentSource, { mode, dither: currentDither() });
     const copies = Math.max(1, Math.min(50, parseInt(val('copies', '1'), 10) || 1));
     notify(`Impression de ${lines.length} lignes × ${copies} copie(s) (mode ${mode === 2 ? '4 bits / 16 gris — HD' : '1 bit mono'})…`);
@@ -1425,6 +1431,7 @@ $('imageInput').addEventListener('change', async (e) => {
 });
 
 $('dither').addEventListener('change', refreshPreview);
+$('photoOrient').addEventListener('change', refreshPreview);
 $('printMode').addEventListener('change', () => {
   updateDitherUI();
   refreshPreview();

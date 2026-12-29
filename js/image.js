@@ -23,7 +23,7 @@ export function sourceToCanvas(source) {
     return renderTestCard(PRINT_WIDTH, APP_VERSION);
   }
   if (source.kind === 'photobooth') {
-    const photo = sourceToCanvas({ kind: 'image', bmp: source.bmp });
+    const photo = sourceToCanvas({ kind: 'image', bmp: source.bmp, orientation: source.orientation });
     const headH = 66;
     const canvas = document.createElement('canvas');
     canvas.width = PRINT_WIDTH;
@@ -98,6 +98,24 @@ export function sourceToCanvas(source) {
     return canvas;
   }
   const bmp = source.bmp;
+  if (source.orientation === 'landscape') {
+    // Pivoter la photo de 90° : la largeur d'origine devient la hauteur sur le papier (384 px de large)
+    const scale = PRINT_WIDTH / bmp.height;
+    canvas.height = Math.max(1, Math.round(bmp.width * scale));
+    const tmp = document.createElement('canvas');
+    tmp.width = bmp.width;
+    tmp.height = bmp.height;
+    tmp.getContext('2d').drawImage(bmp, 0, 0);
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(tmp, -(bmp.width * scale) / 2, -PRINT_WIDTH / 2, bmp.width * scale, PRINT_WIDTH);
+    ctx.restore();
+    return canvas;
+  }
   canvas.height = Math.max(1, Math.round((bmp.height * PRINT_WIDTH) / bmp.width));
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.fillStyle = '#ffffff';
