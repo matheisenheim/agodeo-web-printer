@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.28] — 2026-12-09
+- **Seuil de refroidissement entre copies à 45 °C** (`HEAD_TEMP.betweenCopiesMax: 50 → 45`)
+
 ## [3.3.27] — 2026-12-09
 - **Impression multiple (copies)** : nouveau champ « Copies » (1–50) dans l'onglet ✏️ Contenu ; `printCurrent()` boucle sur les copies. **Entre deux copies**, attente que la tête refroidisse sous **50 °C** (`HEAD_TEMP.betweenCopiesMax`, timeout 120 s, poll A1 toutes les 0,5 s) via la nouvelle méthode `CatPrinter.waitForHeadCool()` — évite la surchauffe en impression répétée
 
