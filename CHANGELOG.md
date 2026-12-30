@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.36] — 2026-12-09
+- **Retour arrière : plus de découpage en blocs** — le découpage en blocs de 512 lignes créait un blanc entre les blocs (éjection fixe du firmware après chaque `AA`, même en mode 0, non compensable proprement). `printLines()` envoie à nouveau l'image entière en **un seul `A9`** (height LE16, max 65 535 lignes). Conservés : le retry `A9` (3 essais avec attente moteur, v3.3.34), la pause à 55 °C retirée (plus de blocs), le mode forcé retiré. FAQ mise à jour
+
 ## [3.3.35] — 2026-12-09
 - **Fix « blanc entre les blocs » des longues photos** : le mode 1 (« éjection réduite ») provoquait une petite éjection du papier après le `AA` de chaque bloc de 512 lignes → blanc au milieu de l'image. Pour toute impression > 512 lignes (multi-blocs), le mode est automatiquement forcé à **0 (1 bit rapide)** dès le rendu, avec re-render des lignes et notification
 
