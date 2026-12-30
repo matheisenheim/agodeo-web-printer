@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.34] — 2026-12-09
+- **Fix « photos coupées » avec le découpage en blocs** : le `A9` d'un bloc suivant pouvait être refusé par le firmware (moteur encore actif après le `AA` du bloc précédent) et stoppait l'impression. `A9` maintenant réessayé jusqu'à 3 fois, avec `_waitIdle()` entre chaque essai, avant d'abandonner. Log « nouvel essai i/3 » dans le journal BLE
+
 ## [3.3.33] — 2026-12-09
 - **FAQ** : entrée « Énergie / densité » ajoutée au menu « ❓ Aide / FAQ » — puissance de chauffe de la tête envoyée en % via `A2`, curseur 25–100 %, défaut 49 152 (75 %)
 

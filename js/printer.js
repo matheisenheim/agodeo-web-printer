@@ -444,11 +444,19 @@ export class CatPrinter {
     await this.send(MXW.intensity, Uint8Array.from([intensity]));
     await sleep(100);
     const height = lines.length;
-    const ackPromise = this._waitCmd(MXW.printRequest, 3000);
-    await this.send(MXW.printRequest, Uint8Array.from([height & 0xff, (height >> 8) & 0xff, bytesPerRow & 0xff, mode]));
-    const ack = await ackPromise;
-    this.onLog(`ack A9 : ${ack ? (ack.payload[0] === 0 ? 'OK (00)' : `refusé (${hex(ack.payload)})`) : 'aucune réponse (timeout)'}`);
-    if (ack && ack.payload[0] !== 0) throw new Error('l\'imprimante a refusé la demande d\'impression (A9)');
+    let ack = null;
+    for (let attempt = 1; attempt <= 3 && !ack; attempt++) {
+      const ackPromise = this._waitCmd(MXW.printRequest, 3000);
+      await this.send(MXW.printRequest, Uint8Array.from([height & 0xff, (height >> 8) & 0xff, bytesPerRow & 0xff, mode]));
+      ack = await ackPromise;
+      if (ack && ack.payload[0] !== 0) {
+        this.onLog(`ack A9 : refusé (${hex(ack.payload)}) — nouvel essai ${attempt}/3 après attente moteur…`);
+        await this._waitIdle(10000, `avant nouvel essai A9 (${attempt}/3)`);
+        ack = null;
+      }
+    }
+    this.onLog(`ack A9 : ${ack ? 'OK (00)' : 'aucune réponse (timeout)'}`);
+    if (!ack || ack.payload[0] !== 0) throw new Error('l\'imprimante a refusé la demande d\'impression (A9)');
     const MIN_ROWS = 90;
     const totalRows = Math.max(lines.length, opts.minRows ?? MIN_ROWS);
     const data = new Uint8Array(totalRows * bytesPerRow);
