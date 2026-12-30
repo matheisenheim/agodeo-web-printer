@@ -518,11 +518,16 @@ async function printCurrent() {
   try {
     $('btnPrint').disabled = true;
     $('btnCapture').disabled = true;
-    const mode = currentMode();
+    let mode = currentMode();
     if (currentSource.kind === 'image' || currentSource.kind === 'photobooth') {
       currentSource.orientation = val('photoOrient', 'portrait');
     }
-    const lines = renderSourceToLines(currentSource, { mode, dither: currentDither() });
+    let lines = renderSourceToLines(currentSource, { mode, dither: currentDither() });
+    if (lines.length > 512 && mode !== 0) {
+      mode = 0; // mode 1 = « éjection réduite » après chaque bloc → blanc entre les blocs ; on force le mode 0 (1 bit rapide) en multi-blocs
+      lines = renderSourceToLines(currentSource, { mode, dither: currentDither() });
+      notify(`Longue impression (${lines.length} lignes) : mode forcé en 1 bit rapide pour éviter le blanc entre les blocs.`);
+    }
     const copies = Math.max(1, Math.min(50, parseInt(val('copies', '1'), 10) || 1));
     notify(`Impression de ${lines.length} lignes × ${copies} copie(s) (mode ${mode === 2 ? '4 bits / 16 gris — HD' : '1 bit mono'})…`);
     for (let i = 0; i < copies; i++) {

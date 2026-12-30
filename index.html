@@ -135,7 +135,7 @@
         <p class="hint"><b>DPI</b> : fixe à ~203 dpi réels (384 points sur 57 mm) — non modifiable, c'est la tête d'impression.</p>
         <p class="hint"><b>Énergie / densité</b> : puissance de chauffe de la tête (noircissement du papier), envoyée en % via <code>A2</code>. Curseur 16 384–65 535 = 25–100 %, <b>défaut 49 152 (75 %)</b>. Monte si l'impression sort trop claire, baisse si la tête chauffe trop vite (pause auto à 55 °C entre les blocs).</p>
         <p class="hint"><b>Ma photo paysage est toute petite</b> : l'imprimante ne sort que du portrait (384 px de large). Choisis « Paysage (pivotée 90°) » dans le sous-onglet Image — l'aperçu montre exactement le rendu imprimé.</p>
-        <p class="hint"><b>Photo longue tronquée au milieu</b> : l'impression est découpée en blocs de 512 lignes (limite du buffer de l'imprimante) ; si la tête dépasse 55 °C entre deux blocs, l'impression fait une pause sans bouger le papier, puis reprend à la suite — l'image reste continue.</p>
+        <p class="hint"><b>Photo longue tronquée au milieu</b> : l'impression est découpée en blocs de 512 lignes (limite du buffer de l'imprimante) — le mode passe automatiquement en « 1 bit rapide » pour éviter tout blanc entre les blocs ; si la tête dépasse 55 °C entre deux blocs, l'impression fait une pause sans bouger le papier, puis reprend à la suite — l'image reste continue.</p>
         <p class="hint"><b>Plusieurs impressions</b> : indique le nombre dans « Copies » ; entre deux copies, l'app attend que la tête refroidisse sous 45 °C.</p>
       </details>
       <h3>Aperçu (384 px)</h3>
