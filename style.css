@@ -44,6 +44,11 @@ header .hint { flex-basis: 100%; }
 #btnFullscreen.on { background: var(--brand); border-color: var(--brand); }
 .version { font-size: 12px; font-family: monospace; opacity: 0.7; font-weight: normal; }
 .hint { margin: 0; font-size: 13px; opacity: 0.85; color: var(--muted); }
+#photoCarousel { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+#carThumbs { display: flex; gap: 4px; overflow-x: auto; flex: 1; }
+#carThumbs canvas { width: 48px; height: auto; border: 2px solid transparent; border-radius: 3px; cursor: pointer; background: #fff; }
+#carThumbs canvas.active { border-color: var(--accent, #333); }
+#carPos { font-size: 12px; opacity: 0.8; white-space: nowrap; }
 details.help { margin: 6px 0; }
 details.help summary { cursor: pointer; font-weight: 600; }
 details.help .hint { margin: 4px 0 4px 12px; }

@@ -3,6 +3,9 @@
 Historique de toutes les versions de **PawPrint**, de la plus récente à la plus ancienne.
 Ce fichier est mis à jour à chaque nouvelle version (le numéro affiché dans l'en-tête de l'app correspond à la dernière entrée).
 
+## [3.3.38] — 2026-12-09
+- **Carrousel de photos** : quand ≥ 2 photos sont sélectionnées, un carrousel de miniatures (◀ ▶ + clic) s'affiche dans le sous-onglet Image ; l'aperçu principal suit la photo choisie et la photo en cours d'impression est surlignée pendant l'enchaînement
+
 ## [3.3.37] — 2026-12-09
 - **Impression de plusieurs photos à la suite** : sélection multiple dans le sélecteur de fichiers (`multiple`) → file `photoQueue` ; « Imprimer » enchaîne toutes les photos (× Copies). **Entre deux photos**, attente que la tête refroidisse sous **50 °C** (`HEAD_TEMP.betweenPhotosMax`, `waitForHeadCool(50)`) ; entre deux copies d'une même photo, seuil 45 °C conservé. Aperçu = dernière photo sélectionnée, orientation Portrait/Paysage appliquée à chaque
 

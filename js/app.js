@@ -526,6 +526,7 @@ async function printCurrent() {
     notify(`Impression de ${sources.length} élément(s) × ${copies} copie(s) (mode ${mode === 2 ? '4 bits / 16 gris — HD' : '1 bit mono'})…`);
     let printed = 0;
     for (let s = 0; s < sources.length; s++) {
+      if (activeTab() === 'image' && photoQueue.length > 1) { carIdx = s; renderCarousel(); }
       const src = sources[s];
       if (src.kind === 'image' || src.kind === 'photobooth') {
         src.orientation = val('photoOrient', 'portrait');
@@ -1421,6 +1422,41 @@ $('fontSize').addEventListener('input', refreshPreview);
 $('fontFamily').addEventListener('change', refreshPreview);
 $('qrText').addEventListener('input', refreshPreview);
 
+let carIdx = 0;
+function renderCarousel() {
+  const box = $('photoCarousel');
+  if (!box) return;
+  if (activeTab() !== 'image' || photoQueue.length < 2) { box.hidden = true; return; }
+  box.hidden = false;
+  const thumbs = $('carThumbs');
+  thumbs.innerHTML = '';
+  photoQueue.forEach((src, i) => {
+    const c = document.createElement('canvas');
+    c.width = 48;
+    c.height = Math.max(1, Math.round((48 * src.bmp.height) / src.bmp.width));
+    c.getContext('2d').drawImage(src.bmp, 0, 0, c.width, c.height);
+    c.className = i === carIdx ? 'active' : '';
+    c.title = `Photo ${i + 1}`;
+    c.addEventListener('click', () => {
+      carIdx = i;
+      currentSource = photoQueue[i];
+      renderCarousel();
+      refreshPreview();
+    });
+    thumbs.appendChild(c);
+  });
+  $('carPos').textContent = `${carIdx + 1}/${photoQueue.length}`;
+}
+function stepCarousel(dir) {
+  if (!photoQueue.length) return;
+  carIdx = (carIdx + dir + photoQueue.length) % photoQueue.length;
+  currentSource = photoQueue[carIdx];
+  renderCarousel();
+  refreshPreview();
+}
+$('carPrev').addEventListener('click', () => stepCarousel(-1));
+$('carNext').addEventListener('click', () => stepCarousel(1));
+
 $('imageInput').addEventListener('change', async (e) => {
   const files = [...e.target.files];
   if (!files.length || imageBusy) {
@@ -1431,7 +1467,9 @@ $('imageInput').addEventListener('change', async (e) => {
   try {
     photoQueue = [];
     for (const file of files) photoQueue.push(await imageSource(file));
-    currentSource = photoQueue[photoQueue.length - 1];
+    carIdx = photoQueue.length - 1;
+    currentSource = photoQueue[carIdx];
+    renderCarousel();
     notify(`${photoQueue.length} photo(s) prête(s) — « Imprimer » les enchaînera à la suite (attente < ${HEAD_TEMP.betweenPhotosMax} °C entre chaque).`);
     refreshPreview();
   } catch (err) {
