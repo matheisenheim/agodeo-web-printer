@@ -17,6 +17,7 @@ function isChecked(id, def = true) {
 }
 const printer = new CatPrinter();
 let currentSource = null;
+let photoQueue = [];
 let imageBusy = false;
 function setImageBusy(b) {
   imageBusy = b;
@@ -519,31 +520,39 @@ async function printCurrent() {
     $('btnPrint').disabled = true;
     $('btnCapture').disabled = true;
     const mode = currentMode();
-    if (currentSource.kind === 'image' || currentSource.kind === 'photobooth') {
-      currentSource.orientation = val('photoOrient', 'portrait');
-    }
-    const lines = renderSourceToLines(currentSource, { mode, dither: currentDither() });
+    const sources = (activeTab() === 'image' && photoQueue.length) ? photoQueue : [currentSource];
     const copies = Math.max(1, Math.min(50, parseInt(val('copies', '1'), 10) || 1));
-    notify(`Impression de ${lines.length} lignes × ${copies} copie(s) (mode ${mode === 2 ? '4 bits / 16 gris — HD' : '1 bit mono'})…`);
-    for (let i = 0; i < copies; i++) {
-      if (isChecked('waitHeadTemp', false)) {
-        const t = await printer.waitForHeadTemp();
-        notify(t === null
-          ? 'Température de la tête indisponible (modèle non MXW01 ?) — impression lancée quand même.'
-          : `Tête à ${t}°C (plage visée ${HEAD_TEMP.min}–${HEAD_TEMP.max}°C) — lancement de l'impression…`);
+    const total = sources.length * copies;
+    notify(`Impression de ${sources.length} élément(s) × ${copies} copie(s) (mode ${mode === 2 ? '4 bits / 16 gris — HD' : '1 bit mono'})…`);
+    let printed = 0;
+    for (let s = 0; s < sources.length; s++) {
+      const src = sources[s];
+      if (src.kind === 'image' || src.kind === 'photobooth') {
+        src.orientation = val('photoOrient', 'portrait');
       }
-      if (i > 0) {
-        const t = await printer.waitForHeadCool();
-        notify(t === null
-          ? `Copie ${i + 1}/${copies} lancée sans sonde de température.`
-          : `Tête refroidie à ${t}°C (< ${HEAD_TEMP.betweenCopiesMax}°C) — copie ${i + 1}/${copies}…`);
+      const lines = renderSourceToLines(src, { mode, dither: currentDither() });
+      for (let i = 0; i < copies; i++) {
+        if (isChecked('waitHeadTemp', false)) {
+          const t = await printer.waitForHeadTemp();
+          notify(t === null
+            ? 'Température de la tête indisponible (modèle non MXW01 ?) — impression lancée quand même.'
+            : `Tête à ${t}°C (plage visée ${HEAD_TEMP.min}–${HEAD_TEMP.max}°C) — lancement de l'impression…`);
+        }
+        if (s > 0 || i > 0) {
+          const limit = s > 0 ? HEAD_TEMP.betweenPhotosMax : HEAD_TEMP.betweenCopiesMax;
+          const t = await printer.waitForHeadCool(limit);
+          notify(t === null
+            ? `Élément ${printed + 1}/${total} lancé sans sonde de température.`
+            : `Tête refroidie à ${t}°C (< ${limit}°C) — élément ${printed + 1}/${total} (photo ${s + 1}/${sources.length}${copies > 1 ? `, copie ${i + 1}/${copies}` : ''})…`);
+        }
+        const n = await printer.printLines(lines, {
+          energy: Number(val('energy', '49152')),
+          feed: isChecked('autoFeed', false) ? Number(val('feedSteps', '50')) || 50 : 0,
+          mode,
+        });
+        printed++;
+        notify(`✅ ${printed}/${total} — photo ${s + 1}/${sources.length}${copies > 1 ? `, copie ${i + 1}/${copies}` : ''} : ${n} lignes envoyées.`);
       }
-      const n = await printer.printLines(lines, {
-        energy: Number(val('energy', '49152')),
-        feed: isChecked('autoFeed', false) ? Number(val('feedSteps', '50')) || 50 : 0,
-        mode,
-      });
-      notify(`✅ Copie ${i + 1}/${copies} réussie : ${n} lignes envoyées.`);
     }
   } catch (e) {
     notify(`❌ L'imprimante ne répond pas / erreur : ${e.message}`);
@@ -1413,14 +1422,17 @@ $('fontFamily').addEventListener('change', refreshPreview);
 $('qrText').addEventListener('input', refreshPreview);
 
 $('imageInput').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if (!file || imageBusy) {
+  const files = [...e.target.files];
+  if (!files.length || imageBusy) {
     e.target.value = '';
     return;
   }
   setImageBusy(true);
   try {
-    currentSource = await imageSource(file);
+    photoQueue = [];
+    for (const file of files) photoQueue.push(await imageSource(file));
+    currentSource = photoQueue[photoQueue.length - 1];
+    notify(`${photoQueue.length} photo(s) prête(s) — « Imprimer » les enchaînera à la suite (attente < ${HEAD_TEMP.betweenPhotosMax} °C entre chaque).`);
     refreshPreview();
   } catch (err) {
     notify(`❌ Image : ${err.message}`);
